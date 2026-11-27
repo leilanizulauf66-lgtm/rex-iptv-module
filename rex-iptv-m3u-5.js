@@ -1,62 +1,73 @@
 var WidgetMetadata = {
 id: "custom.iptv.m3u5",
 title: "电视直播（5 源）",
-description: "5 个 M3U 地址分开填写，合并解析，自动去重，单源失败自动跳过。",
+description: "5 个 M3U 地址各成一个列表，互不聚合，单源失败不影响其他源。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "1.1.0",
+version: "2.0.0",
 requiredVersion: "0.0.1",
-modules: [{
-title: "电视直播（5 源）",
-description: "5 个 M3U 地址合并为一个频道列表，支持分组筛选和图标缩放设置。",
-functionName: "loadM3UChannels",
+modules: [
+{
+title: "电视直播 1",
+description: "F1 赛车源（28 个频道）。",
+functionName: "loadSource1",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{
-name: "playlistUrl1",
-title: "M3U 地址 1",
-type: "input",
-value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"
+{ name: "playlistUrl", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"},
+{ name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
+{ name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
+]
 },
 {
-name: "playlistUrl2",
-title: "M3U 地址 2（可留空）",
-type: "input",
-value: "https://hrtv.118138.xyz/tv_proxy.m3u"
+title: "电视直播 2",
+description: "港台直播源（57 个频道）。",
+functionName: "loadSource2",
+requiresWebView: false,
+cacheDuration: 300,
+params: [
+{ name: "playlistUrl", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u"},
+{ name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
+{ name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
+]
 },
 {
-name: "playlistUrl3",
-title: "M3U 地址 3（可留空）",
-type: "input",
-value: ""
+title: "电视直播 3",
+description: "待填写 M3U 地址。",
+functionName: "loadSource3",
+requiresWebView: false,
+cacheDuration: 300,
+params: [
+{ name: "playlistUrl", title: "M3U 地址 3", type: "input", value: ""},
+{ name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
+{ name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
+]
 },
 {
-name: "playlistUrl4",
-title: "M3U 地址 4（可留空）",
-type: "input",
-value: ""
+title: "电视直播 4",
+description: "待填写 M3U 地址。",
+functionName: "loadSource4",
+requiresWebView: false,
+cacheDuration: 300,
+params: [
+{ name: "playlistUrl", title: "M3U 地址 4", type: "input", value: ""},
+{ name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
+{ name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
+]
 },
 {
-name: "playlistUrl5",
-title: "M3U 地址 5（可留空）",
-type: "input",
-value: ""
-},
-{
-name: "groupFilter",
-title: "分组筛选（可留空）",
-type: "input",
-value: ""
-},
-{
-name: "iconScale",
-title: "频道图标缩放比例（30-200）",
-type: "input",
-value: "100"
+title: "电视直播 5",
+description: "待填写 M3U 地址。",
+functionName: "loadSource5",
+requiresWebView: false,
+cacheDuration: 300,
+params: [
+{ name: "playlistUrl", title: "M3U 地址 5", type: "input", value: ""},
+{ name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
+{ name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
+]
 }
 ]
-}]
 };
 
 function m3uAttr(line, name) {
@@ -150,38 +161,15 @@ if (typeof body!== "string") throw new Error("返回内容不是文本");
 return body;
 }
 
-async function loadM3UChannels(params) {
+// 单个源独立加载：地址为空返回空列表，地址填了但拉取失败则报错
+async function loadSingleSource(params) {
 params = params || {};
 
-// 5 个分开的地址栏，兼容旧版单栏 playlistUrls / playlistUrl
-var slotUrls = [];
-for (var n = 1; n <= 5; n++) {
-var slot = params["playlistUrl" + n];
-if (slot) slotUrls.push(String(slot));
-}
+var url = String(params.playlistUrl || "").trim();
+if (!url) return [];
 
-var rawUrls = slotUrls.join("\n");
-if (!rawUrls) {
-rawUrls = String(
-params.playlistUrls ||
-params.playlistUrl ||
-"https://iptv.yang-1989.xyz/playlist.m3u"
-);
-}
-
-var urls = rawUrls
-.split(/[\r\n,;]+/)
-.map(function (item) { return item.trim();})
-.filter(function (item, index, all) {
-return item && all.indexOf(item) === index;
-});
-
-urls = urls.filter(function (url) {
-return /^https?:\/\//i.test(url);
-});
-
-if (!urls.length) {
-throw new Error("请至少填写一个有效的 M3U 地址（http:// 或 https://）");
+if (!/^https?:\/\//i.test(url)) {
+throw new Error("M3U 地址无效（需 http:// 或 https://）");
 }
 
 var rawScale = Number(params.iconScale || 100);
@@ -196,33 +184,14 @@ typeof Widget.http.get!== "function"
 throw new Error("当前 Rex 环境未提供 Widget.http.get 网络接口");
 }
 
-var merged = [];
-
-// 逐个读取，某个源失败不会影响其他源
-for (var i = 0; i < urls.length; i++) {
-try {
-var text = await fetchPlaylist(urls[i]);
+var text = await fetchPlaylist(url);
 var parsed = parseM3U(text, params.groupFilter, iconScale);
-
-for (var j = 0; j < parsed.length; j++) {
-merged.push(parsed[j]);
-}
-} catch (error) {
-// 跳过无法访问或格式错误的源
-}
-}
-
-if (!merged.length) {
-throw new Error(
-"所有 M3U 地址均未解析到频道，请检查地址、网络或播放列表格式"
-);
-}
 
 var seen = {};
 var result = [];
 
-for (var k = 0; k < merged.length; k++) {
-var channel = merged[k];
+for (var i = 0; i < parsed.length; i++) {
+var channel = parsed[i];
 var key = getDedupeKey(channel);
 
 if (seen[key]) continue;
@@ -232,5 +201,15 @@ delete channel._tvgId;
 result.push(channel);
 }
 
+if (!result.length) {
+throw new Error("该 M3U 地址未解析到频道，请检查地址、网络或播放列表格式");
+}
+
 return result;
 }
+
+async function loadSource1(params) { return loadSingleSource(params);}
+async function loadSource2(params) { return loadSingleSource(params);}
+async function loadSource3(params) { return loadSingleSource(params);}
+async function loadSource4(params) { return loadSingleSource(params);}
+async function loadSource5(params) { return loadSingleSource(params);}
