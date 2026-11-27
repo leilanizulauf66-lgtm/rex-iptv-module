@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合，单源失败不影响其他源。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.0.0",
+version: "2.1.0",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -14,7 +14,7 @@ functionName: "loadSource1",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"},
+{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"},
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -26,7 +26,7 @@ functionName: "loadSource2",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u"},
+{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u"},
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -38,7 +38,7 @@ functionName: "loadSource3",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl", title: "M3U 地址 3", type: "input", value: ""},
+{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: ""},
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -50,7 +50,7 @@ functionName: "loadSource4",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl", title: "M3U 地址 4", type: "input", value: ""},
+{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: ""},
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -62,7 +62,7 @@ functionName: "loadSource5",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl", title: "M3U 地址 5", type: "input", value: ""},
+{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: ""},
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -162,10 +162,10 @@ return body;
 }
 
 // 单个源独立加载：地址为空返回空列表，地址填了但拉取失败则报错
-async function loadSingleSource(params) {
+async function loadSingleSource(params, slot) {
 params = params || {};
 
-var url = String(params.playlistUrl || "").trim();
+var url = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
 if (!url) return [];
 
 if (!/^https?:\/\//i.test(url)) {
@@ -208,8 +208,8 @@ throw new Error("该 M3U 地址未解析到频道，请检查地址、网络或�
 return result;
 }
 
-async function loadSource1(params) { return loadSingleSource(params);}
-async function loadSource2(params) { return loadSingleSource(params);}
-async function loadSource3(params) { return loadSingleSource(params);}
-async function loadSource4(params) { return loadSingleSource(params);}
-async function loadSource5(params) { return loadSingleSource(params);}
+async function loadSource1(params) { return loadSingleSource(params, 1); }
+async function loadSource2(params) { return loadSingleSource(params, 2); }
+async function loadSource3(params) { return loadSingleSource(params, 3); }
+async function loadSource4(params) { return loadSingleSource(params, 4); }
+async function loadSource5(params) { return loadSingleSource(params, 5); }
