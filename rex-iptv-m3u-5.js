@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合，单源失败不影响其他源。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.1.0",
+version: "2.2.0",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -84,6 +84,20 @@ return String(value || "")
 .replace(/[（()）\[\]·_\-]/g, "");
 }
 
+var LOGO_ALIASES = {
+"Mnews": "镜新闻",
+"卫视动作": "卫视电影台",
+"壹电视": "壹电视综合台",
+"民视台湾": "民视台湾台"
+};
+
+// 源里没给台标时，用 112114 台标库按频道名兜底
+function logoFallback(title) {
+var name = LOGO_ALIASES[title] || title;
+if (!name || name === "未命名频道") return "";
+return "https://epg.112114.xyz/logo/" + encodeURIComponent(name) + ".png";
+}
+
 function parseM3U(text, groupFilter, iconScale) {
 var lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/);
 var list = [];
@@ -116,13 +130,14 @@ if (line.charAt(0) === "#") continue;
 if (/^https?:\/\//i.test(line) && current) {
 var group = current.group || "";
 if (!filter || group.toLowerCase().indexOf(filter)!== -1) {
+var logo = current.logo || logoFallback(current.title);
 list.push({
 id: line,
 type: "url",
 title: current.title,
-coverUrl: current.logo,
-posterPath: current.logo,
-backdropPath: current.logo,
+coverUrl: logo,
+posterPath: logo,
+backdropPath: logo,
 videoUrl: line,
 playerType: "app",
 description: group,
