@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合，单源失败不影响其他源。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.2.0",
+version: "2.3.0",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -98,6 +98,13 @@ if (!name || name === "未命名频道") return "";
 return "https://epg.112114.xyz/logo/" + encodeURIComponent(name) + ".png";
 }
 
+// 台标归一化：经 wow-proxy 缩放到 400x400 画布，台标等比居中，
+// 宽的、窄的、小的台标在播放器里都一样大、看得见
+function normalizeLogo(url) {
+if (!url) return "";
+return "https://wow-proxy.leilanizulauf66.workers.dev/img?u=" + encodeURIComponent(url) + "&w=400&h=400&fit=pad";
+}
+
 function parseM3U(text, groupFilter, iconScale) {
 var lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/);
 var list = [];
@@ -130,7 +137,7 @@ if (line.charAt(0) === "#") continue;
 if (/^https?:\/\//i.test(line) && current) {
 var group = current.group || "";
 if (!filter || group.toLowerCase().indexOf(filter)!== -1) {
-var logo = current.logo || logoFallback(current.title);
+var logo = normalizeLogo(current.logo || logoFallback(current.title));
 list.push({
 id: line,
 type: "url",
