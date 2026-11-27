@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址分开填写，合并解析，自动去重，单源失败自动跳过。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "1.0.0",
+version: "1.1.0",
 requiredVersion: "0.0.1",
 modules: [{
 title: "电视直播（5 源）",
@@ -17,13 +17,13 @@ params: [
 name: "playlistUrl1",
 title: "M3U 地址 1",
 type: "input",
-value: "https://iptv.yang-1989.xyz/playlist.m3u"
+value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"
 },
 {
 name: "playlistUrl2",
 title: "M3U 地址 2（可留空）",
 type: "input",
-value: ""
+value: "https://hrtv.118138.xyz/tv_proxy.m3u"
 },
 {
 name: "playlistUrl3",
