@@ -1,10 +1,10 @@
 var WidgetMetadata = {
 id: "custom.iptv.m3u5",
 title: "电视直播（5 源）",
-description: "5 个 M3U 地址各成一个列表，互不聚合，单源失败不影响其他源。",
+description: "5 个 M3U 地址各成一个列表，互不聚合；没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.3.0",
+version: "2.4.0",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -33,7 +33,7 @@ params: [
 },
 {
 title: "电视直播 3",
-description: "待填写 M3U 地址。",
+description: "未配置，在设置里填写 M3U 地址后自动加载。",
 functionName: "loadSource3",
 requiresWebView: false,
 cacheDuration: 300,
@@ -45,7 +45,7 @@ params: [
 },
 {
 title: "电视直播 4",
-description: "待填写 M3U 地址。",
+description: "未配置，在设置里填写 M3U 地址后自动加载。",
 functionName: "loadSource4",
 requiresWebView: false,
 cacheDuration: 300,
@@ -57,7 +57,7 @@ params: [
 },
 {
 title: "电视直播 5",
-description: "待填写 M3U 地址。",
+description: "未配置，在设置里填写 M3U 地址后自动加载。",
 functionName: "loadSource5",
 requiresWebView: false,
 cacheDuration: 300,
@@ -188,7 +188,22 @@ async function loadSingleSource(params, slot) {
 params = params || {};
 
 var url = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
-if (!url) return [];
+if (!url) {
+var n = slot || "";
+return [{
+id: "unconfigured-" + (slot || "x"),
+type: "url",
+title: "未配置：请在设置里填写 M3U 地址" + (n ? " " + n : ""),
+coverUrl: "",
+posterPath: "",
+backdropPath: "",
+videoUrl: "",
+playerType: "app",
+description: "填写地址后自动加载频道",
+iconScale: 100,
+coverScale: 100
+}];
+}
 
 if (!/^https?:\/\//i.test(url)) {
 throw new Error("M3U 地址无效（需 http:// 或 https://）");
