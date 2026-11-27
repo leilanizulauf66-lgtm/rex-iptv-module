@@ -4,17 +4,18 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.4.0",
+version: "2.5.0",
 requiredVersion: "0.0.1",
 modules: [
 {
 title: "电视直播 1",
 description: "F1 赛车源（28 个频道）。",
+id: "loadSource1",
 functionName: "loadSource1",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u"},
+{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表" },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -22,11 +23,12 @@ params: [
 {
 title: "电视直播 2",
 description: "港台直播源（57 个频道）。",
+id: "loadSource2",
 functionName: "loadSource2",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u"},
+{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表" },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -34,11 +36,12 @@ params: [
 {
 title: "电视直播 3",
 description: "未配置，在设置里填写 M3U 地址后自动加载。",
+id: "loadSource3",
 functionName: "loadSource3",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: ""},
+{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -46,11 +49,12 @@ params: [
 {
 title: "电视直播 4",
 description: "未配置，在设置里填写 M3U 地址后自动加载。",
+id: "loadSource4",
 functionName: "loadSource4",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: ""},
+{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -58,11 +62,12 @@ params: [
 {
 title: "电视直播 5",
 description: "未配置，在设置里填写 M3U 地址后自动加载。",
+id: "loadSource5",
 functionName: "loadSource5",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: ""},
+{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
