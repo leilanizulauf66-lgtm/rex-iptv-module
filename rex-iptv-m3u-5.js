@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；在模块设置里填写 M3U 地址 1-5，没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "3.1.1",
+version: "3.2.0",
 requiredVersion: "0.0.1",
 globalParams: [
 { name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "", description: "M3U 直播源地址 1，在模块设置里填写后自动加载到列表 1" },
@@ -98,10 +98,22 @@ var LOGO_ALIASES = {
 "民视台湾": "民视台湾台"
 };
 
-// 源里没给台标时，用 112114 台标库按频道名兜底
-function logoFallback(title) {
+// 源里没给台标时，用 112114 台标库按频道名兜底；
+// 频道名常带画质后缀（高清/HD/超清/4K/精彩），台标库只有规范名，
+// 先去掉后缀再查库，否则整源都没封面；
+// 内容词（体育/新闻/财经/电影）是规范名的一部分，不动；
+// CCTV4K 里的 4K 是频道名的一部分，要保住
+function logoLookupName(title) {
 var name = LOGO_ALIASES[title] || title;
 if (!name || name === "未命名频道") return "";
+name = name.replace(/(高清|超清|标清|蓝光|FHD|UHD|HD|精彩|版)+$/gi, "");
+if (!/CCTV\d*4K$/i.test(name)) { name = name.replace(/4K$/i, ""); }
+// 只去空格和标点，不转小写：台标库对字母大小写敏感（cctv5体育 404，CCTV5体育 200）
+return name.replace(/\s+/g, "").replace(/[（()）\[\]·_\-]/g, "");
+}
+function logoFallback(title) {
+var name = logoLookupName(title);
+if (!name) return "";
 return "https://epg.112114.xyz/logo/" + encodeURIComponent(name) + ".png";
 }
 
