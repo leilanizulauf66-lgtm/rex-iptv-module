@@ -4,19 +4,19 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；在模块设置里填写 M3U 地址 1-5，没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "3.0.0",
+version: "3.1.0",
 requiredVersion: "0.0.1",
 globalParams: [
-{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址 1，在模块设置里修改，修改后自动加载到列表 1", placeholders: [{ title: "当前地址", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }] },
-{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址 2，在模块设置里修改，修改后自动加载到列表 2", placeholders: [{ title: "当前地址", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
-{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址 3，在模块设置里填写后自动加载到列表 3", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
-{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址 4，在模块设置里填写后自动加载到列表 4", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
-{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址 5，在模块设置里填写后自动加载到列表 5", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] }
+{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "", description: "M3U 直播源地址 1，在模块设置里填写后自动加载到列表 1" },
+{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "", description: "M3U 直播源地址 2，在模块设置里填写后自动加载到列表 2" },
+{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址 3，在模块设置里填写后自动加载到列表 3" },
+{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址 4，在模块设置里填写后自动加载到列表 4" },
+{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址 5，在模块设置里填写后自动加载到列表 5" },
 ],
 modules: [
 {
 title: "电视直播 1",
-description: "F1 赛车源。",
+description: "未配置，在模块设置里填 M3U 地址后自动加载。",
 id: "loadSource1",
 functionName: "loadSource1",
 requiresWebView: false,
@@ -28,7 +28,7 @@ params: [
 },
 {
 title: "电视直播 2",
-description: "港台直播源。",
+description: "未配置，在模块设置里填 M3U 地址后自动加载。",
 id: "loadSource2",
 functionName: "loadSource2",
 requiresWebView: false,
@@ -191,42 +191,10 @@ return body;
 }
 
 // 单个源独立加载：地址为空返回空列表，地址填了但拉取失败则报错
-// 持久保存地址：调试里填的地址顺手存一份到 Widget.storage，
-// 正常打开时若模块设置里的地址为空则用存好的地址；填 reset 可清除。
-function storageGet(key) {
-try {
-if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.get === "function") { return Widget.storage.get(key); }
-} catch (e) {}
-return null;
-}
-function storageSet(key, value) {
-try {
-if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.set === "function") { Widget.storage.set(key, value); return true; }
-} catch (e) {}
-return false;
-}
-function storageRemove(key) {
-try {
-if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.remove === "function") { Widget.storage.remove(key); return true; }
-} catch (e) {}
-return false;
-}
-
 async function loadSingleSource(params, slot) {
 params = params || {};
 
-var savedKey = slot ? "savedPlaylistUrl" + slot : null;
-var savedUrl = savedKey ? storageGet(savedKey) : null;
-var paramUrl = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
-if (paramUrl.toLowerCase() === "reset") {
-if (savedKey) { storageRemove(savedKey); }
-savedUrl = null;
-paramUrl = "";
-} else if (paramUrl && savedKey && paramUrl !== savedUrl) {
-storageSet(savedKey, paramUrl);
-savedUrl = paramUrl;
-}
-var url = String(paramUrl || savedUrl || "").trim();
+var url = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
 if (!url) {
 var n = slot || "";
 return [{
