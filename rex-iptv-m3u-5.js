@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；在模块设置里填写 M3U 地址 1-5，没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "3.4.0",
+version: "3.5.0",
 requiredVersion: "0.0.1",
 globalParams: [
 { name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "", description: "M3U 直播源地址 1，在模块设置里填写后自动加载到列表 1" },
@@ -268,8 +268,9 @@ throw new Error("该 M3U 地址未解析到频道，请检查地址、网络或�
 return groupChannels(result, slot);
 }
 
-// 按源里的 group-title 分类归类：一个分类一行，点进去是该分类的频道；
-// 源里只有一个分类时不包一层，直接返回频道列表
+// 按源里的 group-title 分类归类：一个分类一个标题行，下面跟着该分类的频道，
+// 全是平铺列表（App 读不了嵌套的 childItems，那样整列表都出不来）；
+// 源里只有一个分类时不加标题行，直接返回频道列表
 function groupChannels(channels, slot) {
 var groups = [];
 var byName = {};
@@ -300,9 +301,9 @@ videoUrl: "",
 playerType: "app",
 description: grp.items.length + " 个频道",
 iconScale: first.iconScale || 100,
-coverScale: first.coverScale || 100,
-childItems: grp.items
+coverScale: first.coverScale || 100
 });
+for (var k = 0; k < grp.items.length; k++) out.push(grp.items[k]);
 }
 return out;
 }
