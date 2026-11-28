@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；在模块设置里填写 M3U 地址 1-5，没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "3.2.0",
+version: "3.3.0",
 requiredVersion: "0.0.1",
 globalParams: [
 { name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "", description: "M3U 直播源地址 1，在模块设置里填写后自动加载到列表 1" },
@@ -77,11 +77,13 @@ params: [
 ]
 };
 
+// 属性值可能是双引号、单引号或不带引号，都要能读到（有些源不写双引号）
 function m3uAttr(line, name) {
 var match = line.match(
-new RegExp("(?:^|\\s)" + name + '="([^"]*)"', "i")
+new RegExp("(?:^|\\s)" + name + '=(?:"([^"]*)"|\'([^\']*)\'|([^\\s]+))', "i")
 );
-return match? match[1].trim(): "";
+if (!match) return "";
+return (match[1] || match[2] || match[3] || "").trim();
 }
 
 function normalizeText(value) {
@@ -139,7 +141,7 @@ var comma = line.indexOf(",");
 var displayName = comma >= 0? line.slice(comma + 1).trim(): "";
 current = {
 title: m3uAttr(line, "tvg-name") || displayName || "未命名频道",
-logo: m3uAttr(line, "tvg-logo"),
+logo: m3uAttr(line, "tvg-logo") || m3uAttr(line, "logo"),
 tvgId: m3uAttr(line, "tvg-id"),
 group: m3uAttr(line, "group-title")
 };
@@ -156,7 +158,9 @@ if (line.charAt(0) === "#") continue;
 if (/^https?:\/\//i.test(line) && current) {
 var group = current.group || "";
 if (!filter || group.toLowerCase().indexOf(filter)!== -1) {
-var logo = normalizeLogo(current.logo || logoFallback(current.title));
+// 源自带的台标直接用原地址（中转只认白名单图床，会把不在名单里的源站台标拦掉，导致有封面也显示不出来）；
+ // 只有源没给台标时，才去台标库抓并经中转缩放
+var logo = current.logo || normalizeLogo(logoFallback(current.title));
 list.push({
 id: line,
 type: "url",
