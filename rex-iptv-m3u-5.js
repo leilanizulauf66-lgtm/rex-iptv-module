@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.5.0",
+version: "2.5.1",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -15,7 +15,7 @@ functionName: "loadSource1",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表" },
+{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表", placeholders: [{ title: "当前地址", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -28,7 +28,7 @@ functionName: "loadSource2",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表" },
+{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表", placeholders: [{ title: "当前地址", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -41,7 +41,7 @@ functionName: "loadSource3",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
+{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -54,7 +54,7 @@ functionName: "loadSource4",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
+{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -67,7 +67,7 @@ functionName: "loadSource5",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表" },
+{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
