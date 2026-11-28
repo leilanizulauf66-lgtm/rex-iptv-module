@@ -4,7 +4,7 @@ title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "2.5.1",
+version: "2.6.0",
 requiredVersion: "0.0.1",
 modules: [
 {
@@ -15,7 +15,7 @@ functionName: "loadSource1",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表", placeholders: [{ title: "当前地址", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }] },
+{ name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u", description: "M3U 直播源地址，在调试里填新地址运行一次即可保存替换", placeholders: [{ title: "当前地址", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -28,46 +28,46 @@ functionName: "loadSource2",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址，可在此修改，修改后自动加载到本列表", placeholders: [{ title: "当前地址", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
+{ name: "playlistUrl2", title: "M3U 地址 2", type: "input", value: "https://hrtv.118138.xyz/tv_proxy.m3u", description: "M3U 直播源地址，在调试里填新地址运行一次即可保存替换", placeholders: [{ title: "当前地址", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
 },
 {
 title: "电视直播 3",
-description: "未配置，在设置里填写 M3U 地址后自动加载。",
+description: "未配置，在调试里填 M3U 地址运行一次保存后自动加载。",
 id: "loadSource3",
 functionName: "loadSource3",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
+{ name: "playlistUrl3", title: "M3U 地址 3", type: "input", value: "", description: "M3U 直播源地址，在调试里填地址运行一次即可保存", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
 },
 {
 title: "电视直播 4",
-description: "未配置，在设置里填写 M3U 地址后自动加载。",
+description: "未配置，在调试里填 M3U 地址运行一次保存后自动加载。",
 id: "loadSource4",
 functionName: "loadSource4",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
+{ name: "playlistUrl4", title: "M3U 地址 4", type: "input", value: "", description: "M3U 直播源地址，在调试里填地址运行一次即可保存", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
 },
 {
 title: "电视直播 5",
-description: "未配置，在设置里填写 M3U 地址后自动加载。",
+description: "未配置，在调试里填 M3U 地址运行一次保存后自动加载。",
 id: "loadSource5",
 functionName: "loadSource5",
 requiresWebView: false,
 cacheDuration: 300,
 params: [
-{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址，在此填写后自动加载到本列表", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
+{ name: "playlistUrl5", title: "M3U 地址 5", type: "input", value: "", description: "M3U 直播源地址，在调试里填地址运行一次即可保存", placeholders: [{ title: "示例：F1 赛车源", value: "http://events.waastudios.dpdns.org:8877/sub/Sub-4-Cathy-Racing-AhKFVsDgzlrloDH/playlist.m3u" }, { title: "示例：港台源", value: "https://hrtv.118138.xyz/tv_proxy.m3u" }] },
 { name: "groupFilter", title: "分组筛选（可留空）", type: "input", value: ""},
 { name: "iconScale", title: "频道图标缩放比例（30-200）", type: "input", value: "100"}
 ]
@@ -189,22 +189,55 @@ return body;
 }
 
 // 单个源独立加载：地址为空返回空列表，地址填了但拉取失败则报错
+// 持久保存地址：App 的参数页点不开、调试里填的地址又不保存，
+// 所以函数在拿到非空地址时自己存一份到 Widget.storage，
+// 下次正常打开直接用存好的地址；填 reset 可清除，恢复文件默认值。
+function storageGet(key) {
+try {
+if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.get === "function") { return Widget.storage.get(key); }
+} catch (e) {}
+return null;
+}
+function storageSet(key, value) {
+try {
+if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.set === "function") { Widget.storage.set(key, value); return true; }
+} catch (e) {}
+return false;
+}
+function storageRemove(key) {
+try {
+if (typeof Widget !== "undefined" && Widget.storage && typeof Widget.storage.remove === "function") { Widget.storage.remove(key); return true; }
+} catch (e) {}
+return false;
+}
+
 async function loadSingleSource(params, slot) {
 params = params || {};
 
-var url = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
+var savedKey = slot ? "savedPlaylistUrl" + slot : null;
+var savedUrl = savedKey ? storageGet(savedKey) : null;
+var paramUrl = String((slot ? params["playlistUrl" + slot] : null) || params.playlistUrl || "").trim();
+if (paramUrl.toLowerCase() === "reset") {
+if (savedKey) { storageRemove(savedKey); }
+savedUrl = null;
+paramUrl = "";
+} else if (paramUrl && savedKey && paramUrl !== savedUrl) {
+storageSet(savedKey, paramUrl);
+savedUrl = paramUrl;
+}
+var url = String(savedUrl || paramUrl || "").trim();
 if (!url) {
 var n = slot || "";
 return [{
 id: "unconfigured-" + (slot || "x"),
 type: "url",
-title: "未配置：请在设置里填写 M3U 地址" + (n ? " " + n : ""),
+title: "未配置：请在调试里填 M3U 地址" + (n ? " " + n : "") + " 并运行一次保存",
 coverUrl: "",
 posterPath: "",
 backdropPath: "",
 videoUrl: "",
 playerType: "app",
-description: "填写地址后自动加载频道",
+description: "打开调试此功能，填入 M3U 地址运行一次即保存，之后自动加载频道；填 reset 可恢复默认地址",
 iconScale: 100,
 coverScale: 100
 }];
