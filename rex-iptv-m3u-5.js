@@ -1,10 +1,10 @@
 var WidgetMetadata = {
-id: "custom.iptv.m3u5",
+id: "custom.iptv.m3u5.clean",
 title: "电视直播（5 源）",
 description: "5 个 M3U 地址各成一个列表，互不聚合；在模块设置里填写 M3U 地址 1-5，没填地址的列表也会预留显示，填上地址后自动加载到对应列表。",
 author: "Custom",
 site: "https://github.com/leilanizulauf66-lgtm/rex-iptv-module",
-version: "3.1.0",
+version: "3.1.1",
 requiredVersion: "0.0.1",
 globalParams: [
 { name: "playlistUrl1", title: "M3U 地址 1", type: "input", value: "", description: "M3U 直播源地址 1，在模块设置里填写后自动加载到列表 1" },
